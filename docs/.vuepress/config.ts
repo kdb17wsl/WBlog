@@ -22,11 +22,6 @@ export default defineUserConfig({
       lang: 'zh-CN',
       description: '',
     },
-    '/en/': {
-      title: 'WBlog',
-      lang: 'en-US',
-      description: '',
-    },
   },
 
   head: [
