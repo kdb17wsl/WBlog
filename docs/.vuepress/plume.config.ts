@@ -58,8 +58,8 @@ export default defineThemeConfig({
        * @see https://theme-plume.vuejs.press/config/basic/#profile
        */
       profile: {
-        avatar: 'https://theme-plume.vuejs.press/plume.png',
-        name: 'WBlog',
+        // avatar: 'https://theme-plume.vuejs.press/plume.png',
+        name: 'Shilin Wu',
         description: '',
         // circle: true,
         // location: '',
@@ -68,33 +68,6 @@ export default defineThemeConfig({
 
       //navbar: zhNavbar,
       notes: zhNotes,
-
-      /**
-       * 公告板
-       * @see https://theme-plume.vuejs.press/guide/features/bulletin/
-       */
-       // bulletin: {
-       //   layout: 'top-right',
-       //   contentType: 'markdown',
-       //   title: '',
-       //   content: '',
-       // },
-    },
-    '/en/': {
-      /**
-       * @see https://theme-plume.vuejs.press/config/basic/#profile
-       */
-      profile: {
-        avatar: 'https://theme-plume.vuejs.press/plume.png',
-        name: 'WBlog',
-        description: '',
-        // circle: true,
-        // location: '',
-        // organization: '',
-      },
-
-      //navbar: enNavbar,
-      notes: enNotes,
 
       /**
        * 公告板
