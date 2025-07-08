@@ -66,7 +66,7 @@ export default defineThemeConfig({
         // organization: '',
       },
 
-      //navbar: zhNavbar,
+      navbar: zhNavbar,
       notes: zhNotes,
 
       /**
