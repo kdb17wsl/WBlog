@@ -1,7 +1,7 @@
 ---
 title: C复习
 createTime: 2025/07/08 21:31:14
-permalink: /article/99fe3bmp/
+permalink: /article/s7qrijo6/
 ---
 - 若使用bool类型，可以
   
