@@ -1,5 +1,5 @@
 ---
-title: hamming_code
+title: 海明校验
 createTime: 2025/10/15 21:01:42
 permalink: /article/h8a9ot8r/
 ---
