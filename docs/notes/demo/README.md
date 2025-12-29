@@ -6,3 +6,5 @@ permalink: /demo/
 
 - [bar](./bar.md)
 - [foo](./foo.md)
+- [C Programming Language](../review/C复习.md)
+- [ORG](../review/计组复习.md)
