@@ -8,3 +8,4 @@ permalink: /demo/
 - [foo](./foo.md)
 - [C Programming Language](../review/C复习.md)
 - [ORG](../review/计组复习.md)
+- [DS](../review/数据结构与算法复习.md)
