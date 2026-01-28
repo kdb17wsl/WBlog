@@ -39,8 +39,8 @@ public:
     }
 
     void merge(int x, int y) {
-        int x = find(x);
-        int y = find(y);
+        x = find(x);
+        y = find(y);
         if (x != y) {
             if (size[x] < size[y]) {
                 swap(x, y);
@@ -48,6 +48,10 @@ public:
             pa[y] = x;
             size[x] += size[y];
         }
+    }
+
+    int getSize(int x) {
+        return size[find(x)];
     }
 };
      
