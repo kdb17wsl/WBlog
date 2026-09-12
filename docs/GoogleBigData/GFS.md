@@ -13,7 +13,7 @@ permalink: /article/0mqc3sdq/
 
 GFS最大的价值或许并非提出了多么精妙的架构，而是其经受过高压实战生产环境的设计理念。这里引用原文的几条假设。
 
-- The system is built from many inexpensive commodity components that often fail. It must constantly monitoritself and detect, tolerate, and recover promptly from component failures on a routine basis. 既然是分布式文件系统，单机的成本不可能太高，不只是硬件的成本还有维护的成本，所以要假定它是一个傻瓜机器，没有优良硬件支持也没有足够人力支持。
+- The system is built from many inexpensive commodity components that often fail. It must constantly monitor itself and detect, tolerate, and recover promptly from component failures on a routine basis. 既然是分布式文件系统，单机的成本不可能太高，不只是硬件的成本还有维护的成本，所以要假定它是一个傻瓜机器，没有优良硬件支持也没有足够人力支持。
 
 - The system stores a modest number of large files. We expect a few million files, each typically 100 MB or larger in size. Multi-GB files are the common caseand should be managed eﬃciently. Small files must be supported, but we need not optimize for them. 这里主要是Google自己的业务考量，当然小文件的成本可不低，毕竟独占一个chunk，也会给分布式的决策带来额外负担。
 
