@@ -7,13 +7,15 @@ permalink: /article/h1v30eki/
 
 MapReduce虽然功能上和GFS完全不一样，但是设计思想有不少相同之处，也是分布式的经典。
 
+[原文链接](https://storage.googleapis.com/gweb-research2023-media/pubtools/4449.pdf)
+
 ## 模型
 
 MapReduce的输入是一个kv键值对集合。用户负责实现Map函数和Reduce函数。Map函数读取输入，并输出中间kv集合。Reduce函数负责将一个key和其对应的一些value读入，然后将这些value合并为一个可能更小的value集合。中间数据通过迭代器传入，这样我们就不需要超大内存来处理了。
 
 范例：word count，分布式grep，倒排索引等
 
-环境：2-4GB内存 x86 Linux机器集群，存储方式为GFS+低成本硬盘。
+环境：2-4 GB内存 x86 Linux机器集群，存储方式为GFS+低成本硬盘。
 
 ## 实现
 
