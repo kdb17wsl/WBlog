@@ -15,15 +15,15 @@ GFS最大的价值或许并非提出了多么精妙的架构，而是其经受�
 
 - The system is built from many inexpensive commodity components that often fail. It must constantly monitor itself and detect, tolerate, and recover promptly from component failures on a routine basis. 既然是分布式文件系统，单机的成本不可能太高，不只是硬件的成本还有维护的成本，所以要假定它是一个傻瓜机器，没有优良硬件支持也没有足够人力支持。
 
-- The system stores a modest number of large files. We expect a few million files, each typically 100 MB or larger in size. Multi-GB files are the common caseand should be managed eﬃciently. Small files must be supported, but we need not optimize for them. 这里主要是Google自己的业务考量，当然小文件的成本可不低，毕竟独占一个chunk，也会给分布式的决策带来额外负担。
+- The system stores a modest number of large files. We expect a few million files, each typically 100 MB or larger in size. Multi-GB files are the common case and should be managed eﬃciently. Small files must be supported, but we need not optimize for them. 这里主要是Google自己的业务考量，当然小文件的成本可不低，毕竟独占一个chunk，也会给分布式的决策带来额外负担。
 
-- The workloads primarily consist of two kinds of reads: large streaming reads and small random reads. In large streaming reads, individual operations typically read hundreds of KBs, more commonly 1 MB or more. Successive operations from the same client often read through a contiguous region of a file. A small random read typically reads a few KBs at some arbitrary offset. Performance-conscious applications often batch and sort their small reads to advance steadily through the file rather than go backand forth. 很常见的决策。
+- The workloads primarily consist of two kinds of reads: large streaming reads and small random reads. In large streaming reads, individual operations typically read hundreds of KBs, more commonly 1 MB or more. Successive operations from the same client often read through a contiguous region of a file. A small random read typically reads a few KBs at some arbitrary offset. Performance-conscious applications often batch and sort their small reads to advance steadily through the file rather than go back and forth. 很常见的决策。
 
 - The workloads also have many large, sequential writes that append data to files. Typical operation sizes are similar to those for reads. Once written, files are seldom modified again. Small writes at arbitrary positions in a file are supported but do not have to be efficient. 这个假设极大的优化了性能，因为从文件中间进行修改的成本是十分高昂的，光处理同步问题的难度就极大。
 
 - The system must efficiently implement well-defined semantics for multiple clients that concurrently append to the same file. Our files are often used as producer-consumer queues or for many-way merging. Hundreds of producers, running one per machine, will concurrently append to a file. Atomicity with minimal synchronization overhead is essential. The file may be read later, or a consumer may be reading through the file simultaneously. 符合上一条假设，重点优化放在了追加写上。
 
-- High sustained bandwidth is more important than low latency. Most of our target applications place a premium on processing data in bulk at a high rate, while few have stringent response time requirements for anindividual read or write. 也是结合实际业务的考量。
+- High sustained bandwidth is more important than low latency. Most of our target applications place a premium on processing data in bulk at a high rate, while few have stringent response time requirements for an individual read or write. 也是结合实际业务的考量。
 
 ## 基础架构
 
@@ -59,8 +59,8 @@ GFS并不选择将chunk的副本信息持久化，而是在启动时进行轮询
 
 | | Write | Record Append |
 | ---- | ---- | ---- |
-| **Serial Success** | defined | defined interpersed with inconsistent |
-| **Concurrent Successes** | consistent but undefined | defined interpersed with inconsistent |
+| **Serial Success** | defined | defined interspersed with inconsistent |
+| **Concurrent Successes** | consistent but undefined | defined interspersed with inconsistent |
 | **Failure** | inconsistent | inconsistent |
 
 Consistent指的是无论客户端从哪个副本读，看到的都是同一份数据（各副本之间没有分歧；$Defined \subset Consistent$，指在Consistent的基础上，客户端读到的是某个mutation完整写入的内容——不是被撕裂的、不是多个写交错拼出来的残缺数据。
@@ -81,7 +81,7 @@ GFS的快照跟AFS一样都是基于COW机制的。在快照创建后，如果�
 
 GFS不像传统文件系统拥有树状目录结构，而是维护了一个完整pathname到元数据的映射表，通过前缀压缩技术节省很多内存。据原文“if it involves /d1/d2/.../dn/leaf, it will acquire read-locks on the directory names /d1, /d1/d2, ...,/d1/d2/.../dn, and either a read lock or a write lock on the full pathname /d1/d2/.../dn/leaf.”，这样的锁方案允许对同一文件夹的并行操作。锁的获取都在一个一致的顺序下（通常lexicographically），这样可以避免死锁。
 
-GFS集群的分布书部署架构是多级的，这是为了最大化可靠性、可用性和宽带利用率。每个chunk副本都要保证跨rack复制，这样某个rack集中挂了，还可以保证数据的完整性和可用性。这也意味着，单个数据块的流量（尤其是读取流量）可以利用多个机架的总带宽。另一方面，写入流量则需经过多个rack，这是权衡利弊的结果。
+GFS集群的分布式部署架构是多级的，这是为了最大化可靠性、可用性和宽带利用率。每个chunk副本都要保证跨rack复制，这样某个rack集中挂了，还可以保证数据的完整性和可用性。这也意味着，单个数据块的流量（尤其是读取流量）可以利用多个机架的总带宽。另一方面，写入流量则需经过多个rack，这是权衡利弊的结果。
 
 创建chunk的副本有三个考虑因素：1. 优先选用磁盘空间宽裕的chunkserver 2. 限制每个chunkserver“最近创建”的数量 3. spread replicas of a chunk across racks。当chunk的可用副本数量低于一个阈值时，master会触发re-replica流程。re-replica的优先级也由三个因素决定：1. 与目标副本数的差距 2. 文件的活跃程度 3. chunk对运行时应用的影响程度。为了防止复制的流量过大，master会限制cluster和每个chunkserver复制操作数量。master也会周期性地对副本做负载均衡，这个过程也可以让新chunkserver慢慢地获得文件而非一下用大流量填满。
 
@@ -91,7 +91,7 @@ GFS集群的分布书部署架构是多级的，这是为了最大化可靠性�
 
 GFS在删除文件后不会立刻将存储空间声明为可用，而是通过GC机制惰性操作。
 
-当文件被删除时，master会立刻在日志中记录，并修改文件名为一个包含删除时间戳的隐藏名称。master会通过周期性的扫描发现被“删除”了一段（可以自己设定的）时间的文件并删除他们，在这之前，这些文件仍然可以以新名字来被阅读并且可以被撤回删除状态。master也会定期扫描命名空间，找到没有与任何chunk关联的文件并让清除其元数据，然后由chunkserver删除其副本。
+当文件被删除时，master会立刻在日志中记录，并修改文件名为一个包含删除时间戳的隐藏名称。master会通过周期性的扫描发现被“删除”了一段（可以自己设定的）时间的文件并删除他们，在这之前，这些文件仍然可以以新名字来被阅读并且可以被撤回删除状态。master也会定期扫描命名空间，找到没有与任何文件关联的chunk并让清除其元数据，然后由chunkserver删除其副本。
 
 这样的GC机制对分布式系统极其友好，它简单、可靠，将操作合并起来批量处理以节省空间。另外它也降低了master的负载，让删除操作不会占用过多的运行资源。它甚至允许撤回删除操作。但是这个机制对于空间要求比较高，尤其是频繁创建删除文件的情况。GFS通过在已删除的文件被再次明确删除时加速存储空间回收来解决这些问题。
 
