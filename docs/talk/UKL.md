@@ -1,3 +1,8 @@
+---
+title: "《Unikernels: The Next Stage of Linux's Dominance》读后感"
+createTime: 2026/10/01 11:03:34
+permalink: /article/62jr1gey/
+---
 # 《Unikernels: The Next Stage of Linux's Dominance》读后感
 
 **\*\*\* \*\*\*\***
