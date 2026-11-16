@@ -92,33 +92,41 @@ public:
 
 ## 二分法分析
 
-二分寻找答案分两种情况。一种是lower_bound，另一种是upper_bound。此处upper_bound不同于STL中的upper_bound，STL的upper_bound是寻找第一个大于某个值的位置。
+二分寻找答案时，常见的两种写法是 `lower_bound` 和 `upper_bound`。二者都使用左闭右开区间 `[l, r)`，初始时 `l = 0, r = n`。
 
-- lower_bound：寻找第一个满足条件的值。即找到最小的满足条件的值。
+*注意：这里的 `r` 是右开端点，因此初始值为 `n`，不会访问 `a[n]`。*
+
+- `lower_bound`：寻找第一个大于等于目标值的位置。
 
   ```cpp
+  int l = 0, r = n;
   while (l < r) {
       int mid = l + (r - l) / 2;
-      if (check(mid)) {
-          r = mid; // 注意这里不是 mid - 1
+      if (a[mid] >= target) {
+          r = mid;
       } else {
           l = mid + 1;
       }
   }
+  // l 即为答案，可能等于 n
   ```
 
-- upper_bound：寻找最后一个满足条件的值。即找到最大的满足条件的值。
+- `upper_bound`：寻找第一个大于目标值的位置。
 
   ```cpp
-  while (l <= r) {
+  int l = 0, r = n;
+  while (l < r) {
       int mid = l + (r - l) / 2;
-      if (check(mid)) {
-          ans = mid;
-          l = mid + 1;
+      if (a[mid] > target) {
+          r = mid;
       } else {
-          r = mid - 1;
+          l = mid + 1;
       }
   }
+  // l 即为答案，可能等于 n
   ```
 
-常规我们对一个数组进行二分查找精确值时，一般使用lower_bound写法。
+例如数组 `{1, 2, 2, 4}` 中，查找 `2` 时，`lower_bound` 返回 `1`，
+`upper_bound` 返回 `3`。
+
+对数组进行精确值查找时，可以先使用 `lower_bound`，再判断返回位置的值是否等于目标值。
