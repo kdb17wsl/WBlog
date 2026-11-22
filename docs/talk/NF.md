@@ -98,7 +98,7 @@ $$
 2. 根据候选码定义，候选码$K$的任何真子集都不是超码，而$\alpha \subsetneq K$。条件2不成立。
 3. 对于$\alpha\to A$，有$\beta-\alpha=\{A\}$。由于$A$是非主属性，$A$不属于任何候选码。条件3不成立。
 
-于是，非平凡函数依赖$\alpha\to A$不满足$3NF$的任何条件，与假设“$R$满足$3NF$”矛盾。我们有$\neg2NF \implies \neg3NF $
+于是，非平凡函数依赖$\alpha\to A$不满足$3NF$的任何条件，与假设“$R$满足$3NF$”矛盾。我们有$\neg2NF \implies \neg3NF$
 
 因此，若关系模式$R$满足$3NF$，则必满足$2NF$，即
 
