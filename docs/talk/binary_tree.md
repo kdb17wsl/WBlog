@@ -66,15 +66,17 @@ vector<int> postorderTraversal(TreeNode* root) {
             stk.push(root);
             root = root->left;
         }
-        TreeNode* node = stk.top();
-        if (node->right && node->right != pre) {
-            root = node->right;
+        root =  stk.top();
+        if (root->right && root->right != pre) {
+            root = root->right;
         } else {
-            ans.push_back(node->val);
             stk.pop();
-            pre = node;
+            ans.push_back(root->val);
+            pre = root;
+            root = nullptr;
         }
     }
 
     return ans;
+}
 ```
