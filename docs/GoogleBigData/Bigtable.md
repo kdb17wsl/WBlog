@@ -19,7 +19,7 @@ $$
 
 对于每一行，任何读写操作都是原子的。而一张表的所有数据并不会存放在一起，而是会一个范围一个范围的分开，每个范围叫做一个tablet，是分布式和负载均衡的最小单元。为了良好的空间局部性，我们在将网址作为key的时候习惯倒过来写，这样相同根域名的内容可以挨在一块。
 
-对于列，每个key长成$family:qualiﬁer$的形式。列的key会被分组成为column families，这也是访问控制的最小单元。一个column family示例是language，该family用于存储网页的编写语言。我们在该family中仅使用一个column key，该key用于存储每个网页的language ID。
+对于列，每个key长成$family:qualifier$的形式。列的key会被分组成为column families，这也是访问控制的最小单元。一个column family示例是language，该family用于存储网页的编写语言。我们在该family中仅使用一个column key，该key用于存储每个网页的language ID。
 
 由(row, column(family:qulifier))我们可以定位到一个cell，但此时还没结束。一个cell中存储了多个时间戳的数据（即一个数据在不同时间的版本）。cell中的数据是按时间戳倒序排列来保证能尽快读到最新的数据。Bigtable有GC机制，可以让我们只保存最近n条数据。
 
